@@ -1,0 +1,25 @@
+experiment_name: Regression
+dataset: ../data/processed/churn_regression.csv
+target: MonthlyCharges
+
+models:
+  linear_regression:
+    framework: sklearn
+    parameters:
+      - fit_intercept: True
+      - fit_intercept: False
+      - positive: True
+
+  random_forest_regressor:
+    framework: sklearn
+    parameters:
+      - n_estimators: 50
+      - n_estimators: 100
+      - n_estimators: 200
+
+  xgboost_regressor:
+    framework: xgboost
+    parameters:
+      - max_depth: 3
+      - max_depth: 5
+      - max_depth: 7
