@@ -222,3 +222,6 @@ __marimo__/
 
 # Ignore CSV files in data directory
 data/**/*.csv
+mlflow.db
+mlflow/mlruns
+mlflow/mlflow.db

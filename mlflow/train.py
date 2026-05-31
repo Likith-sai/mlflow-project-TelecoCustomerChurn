@@ -5,6 +5,7 @@ import mlflow.sklearn
 import mlflow.xgboost
 from mlflow.models import infer_signature
 import pandas as pd
+import argparse
 
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
@@ -30,9 +31,12 @@ MODEL_FACTORY = {
     "xgboost_regressor": XGBRegressor
 }
 
-config_file = sys.argv[1]
 
-with open(config_file) as f:
+parser = argparse.ArgumentParser(description="Train MLflow models from config")
+parser.add_argument("--config", "-c", required=True, help="Path to config YAML")
+args = parser.parse_args()
+
+with open(args.config) as f:
     config = yaml.safe_load(f)
 
 data = pd.read_csv(config["dataset"])
